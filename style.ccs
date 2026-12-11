@@ -1,0 +1,679 @@
+
+/* ========================================
+   1. WEBSITE COLOR PALETTE
+======================================== */
+
+:root {
+    --black: #141416;
+    --cream: #FCF0E5;
+    --peach: #FFA38E;
+    --mint: #9BD6BD;
+    --coral: #B74435;
+    --purple: #21172E;
+    --muted-purple: #795D80;
+    --teal: #66AD98;
+    --sidebar: #F4E5D9;
+}
+
+
+/* ========================================
+   2. GENERAL WEBSITE FORMATTING
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--cream);
+    color: var(--black);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   3. TOP NAVIGATION BAR
+======================================== */
+
+.topbar {
+    background: var(--black);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 3%;
+    border-bottom: 1px solid #777777;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 44px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.journal-title {
+    border-left: 2px solid var(--peach);
+    padding-left: 20px;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.topnav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topnav a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 8px 18px;
+    transition: background 0.2s ease;
+}
+
+.topnav a:hover,
+.topnav a.active {
+    background: var(--peach);
+    color: var(--black);
+}
+
+
+/* ========================================
+   4. MAIN TITLE BANNER
+======================================== */
+
+.hero {
+    position: relative;
+    background: var(--black);
+    min-height: 380px;
+    padding: 30px 5% 40px;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    z-index: 2;
+}
+
+.hero-text {
+    position: relative;
+    width: 67%;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--mint);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 0 0 12px;
+}
+
+.hero h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(65px, 9vw, 130px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin: 0;
+
+    background: linear-gradient(
+        to bottom,
+        #FFF5EA 5%,
+        #FFD0BA 45%,
+        #FF9077 100%
+    );
+
+    color: var(--peach);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-heading {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--cream);
+    font-size: clamp(28px, 3.6vw, 52px);
+    font-weight: 800;
+    line-height: 1.08;
+    margin: 12px 0 18px;
+}
+
+.accent-line {
+    width: 85px;
+    height: 5px;
+    background: var(--mint);
+    margin: 20px 0;
+}
+
+.subtitle {
+    color: var(--cream);
+    font-size: clamp(20px, 2.5vw, 32px);
+    font-style: italic;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.subtitle strong {
+    color: var(--mint);
+    font-style: normal;
+}
+
+
+/* ========================================
+   5. BOOK COVER AND PEACH SEMICIRCLE
+======================================== */
+
+.book-decoration {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 43%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.peach-circle {
+    position: absolute;
+    width: 560px;
+    height: 560px;
+    right: -80px;
+    bottom: -280px;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #FFB49C,
+        #F47E69
+    );
+}
+
+.book-container {
+    position: absolute;
+    right: 9%;
+    bottom: -22px;
+    width: 22%;
+    max-width: 270px;
+    z-index: 3;
+    perspective: 1200px;
+}
+
+.book-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #777777;
+    border-radius: 2px;
+    transform: rotateY(-9deg);
+
+    box-shadow:
+        5px 2px 0 #E8D9CE,
+        10px 4px 0 #C8B8AB,
+        13px 5px 0 #292929,
+        15px 18px 25px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ========================================
+   6. MAIN CONTENT BACKGROUND
+======================================== */
+
+.content-area {
+    position: relative;
+    min-height: 650px;
+    padding: 40px 3% 100px;
+    overflow: hidden;
+    isolation: isolate;
+
+    background: linear-gradient(
+        to bottom,
+        #FCF0E5 0%,
+        #FCF0E5 45%,
+        #FBD6C8 75%,
+        #FFA38E 100%
+    );
+}
+
+.content-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 40px;
+    max-width: 1500px;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+main {
+    min-width: 0;
+}
+
+main p {
+    font-size: 20px;
+    line-height: 1.65;
+    margin: 0 0 24px;
+}
+
+
+/* ========================================
+   7. LEFT SIDEBAR NAVIGATION
+======================================== */
+
+.sidebar {
+    background: var(--sidebar);
+    align-self: start;
+    padding: 8px 0;
+    margin-top: 5px;
+}
+
+.sidebar a {
+    position: relative;
+    display: block;
+    color: var(--black);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.4;
+    padding: 14px 20px;
+    transition: background 0.2s ease;
+}
+
+.sidebar a:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    right: 15px;
+    height: 1px;
+    background: #D8C8BB;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: var(--coral);
+    color: white;
+}
+
+
+/* ========================================
+   8. SECTION HEADINGS
+======================================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--purple);
+    font-size: clamp(36px, 4.5vw, 58px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.section-heading::after {
+    content: "";
+    flex: 1;
+    height: 5px;
+    background: var(--teal);
+}
+
+main h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--purple);
+    font-size: 28px;
+    margin: 30px 0 15px;
+}
+
+
+/* ========================================
+   9. HOMEPAGE BUTTON
+======================================== */
+
+.primary-button {
+    display: inline-block;
+    background: var(--coral);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 13px 24px;
+    margin-top: 10px;
+    transition: background 0.2s ease;
+}
+
+.primary-button:hover {
+    background: var(--purple);
+}
+
+
+/* ========================================
+   10. INTERVIEW QUESTIONS AND RESPONSES
+======================================== */
+
+.exchange {
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #A99B91;
+}
+
+.exchange:last-child {
+    border-bottom: none;
+}
+
+.exchange p {
+    font-size: 20px;
+    line-height: 1.6;
+    margin: 0 0 24px;
+}
+
+.speaker {
+    display: inline;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    padding: 3px 9px;
+    margin-right: 8px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+/* David Ornelas */
+
+.interviewer {
+    background: var(--coral);
+    color: white;
+}
+
+/* Dr. McKinley Green */
+
+.guest {
+    background: var(--mint);
+    color: var(--black);
+}
+
+
+/* ========================================
+   11. INTERVIEW PULL QUOTES
+======================================== */
+
+.answer-with-quote {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 25px;
+    align-items: center;
+}
+
+.pullquote {
+    position: relative;
+    border-left: 4px solid var(--coral);
+    padding: 25px 0 20px 22px;
+    margin: 10px 0;
+    color: var(--purple);
+    font-size: 24px;
+    font-weight: bold;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.pullquote::before {
+    content: "\201C";
+    position: absolute;
+    top: -20px;
+    left: 12px;
+    color: var(--coral);
+    font-size: 75px;
+    line-height: 1;
+}
+
+.pullquote::after {
+    content: "\201D";
+    color: var(--coral);
+    font-size: 55px;
+    line-height: 0;
+    vertical-align: -15px;
+}
+
+
+/* ========================================
+   12. DECORATIVE BOTTOM CIRCLES
+======================================== */
+
+.circle-purple {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    background: var(--muted-purple);
+    border-radius: 50%;
+    bottom: -90px;
+    left: -190px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.circle-mint {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    background: var(--mint);
+    border-radius: 50%;
+    bottom: -220px;
+    left: -70px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+/* ========================================
+   13. WEBSITE FOOTER
+======================================== */
+
+.footer {
+    background: var(--black);
+    color: var(--cream);
+    text-align: center;
+    padding: 22px 20px;
+    font-size: 15px;
+    border-top: 4px solid var(--mint);
+}
+
+.footer p {
+    margin: 4px 0;
+}
+
+
+/* ========================================
+   14. ACCESSIBILITY
+======================================== */
+
+.skip-link {
+    position: absolute;
+    left: 10px;
+    top: -100px;
+    background: white;
+    color: black;
+    padding: 12px;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+
+}
+
+
+/* ========================================
+   15. TABLET FORMATTING
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .journal-title {
+        display: none;
+    }
+
+    .content-layout {
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .hero {
+        min-height: 340px;
+    }
+
+    .answer-with-quote {
+        grid-template-columns: 1fr;
+    }
+
+    .pullquote {
+        max-width: 500px;
+        margin: 15px 0 25px;
+    }
+
+}
+
+
+/* ========================================
+   16. MOBILE FORMATTING
+======================================== */
+
+@media (max-width: 700px) {
+
+    .topbar {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .topnav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .topnav a {
+        font-size: 15px;
+        padding: 8px 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 35px 25px;
+    }
+
+    .hero-text {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(45px, 12vw, 75px);
+        letter-spacing: -1px;
+    }
+
+    .hero-heading {
+        font-size: 30px;
+    }
+
+    .subtitle {
+        font-size: 23px;
+    }
+
+    .book-container {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 55%;
+        max-width: 220px;
+        margin: 30px auto 0;
+    }
+
+    .book-decoration {
+        width: 100%;
+    }
+
+    .content-area {
+        padding: 25px 20px 80px;
+    }
+
+    .content-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar a {
+        font-size: 16px;
+        padding: 12px 15px;
+    }
+
+    .section-heading {
+        gap: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    main p,
+    .exchange p {
+        font-size: 18px;
+    }
+
+    .pullquote {
+        font-size: 22px;
+    }
+
+    .circle-purple,
+    .circle-mint {
+        opacity: 0.4;
+    }
+
+}
